@@ -6,12 +6,13 @@ Proyek Android berbasis **PB Mobile Native 1.0.39**, didekompilasi dengan apktoo
 
 ## Unduh
 
-Unduh APK dari [GitHub Releases](../../releases/latest) atau langsung dari [folder releases](releases/Rich-Ganteng-Ultra-Promax.apk).
+Unduh [APK v0.3 dari folder releases](releases/Rich-Ganteng-Ultra-Promax-v0.3.apk). Halaman [GitHub Releases](../../releases/latest) masih memuat versi rilis sebelumnya.
 
+- **Versi aplikasi:** v0.3
 - **Versi dasar:** 1.0.39
 - **Minimal Android:** 5.0 (API 21)
 - **Tanda tangan APK:** v1, v2, dan v3
-- **SHA-256:** `d483a577337db5d95112fd63b69b1ef03991401e7a142e48d83edef03a6256ef`
+- **SHA-256 APK v0.3:** `14b7cace5328966f06e1c238e43488662d935c8969048cae850ab4ebf6189de0`
 - **Status pengujian:** APK berhasil dibangun dan tanda tangannya diverifikasi, tetapi belum diuji pada perangkat.
 
 ## Fitur menu

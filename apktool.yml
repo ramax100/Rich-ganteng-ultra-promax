@@ -13,7 +13,7 @@ packageInfo:
   renameManifestPackage: null
 versionInfo:
   versionCode: 20261080
-  versionName: 1.0.39
+  versionName: v0.3
 resourcesAreCompressed: false
 sharedLibrary: false
 sparseResources: false
