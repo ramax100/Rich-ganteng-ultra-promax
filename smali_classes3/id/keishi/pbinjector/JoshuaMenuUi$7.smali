@@ -60,6 +60,9 @@
 
     move-result v1
 
+    # The menu runs in :jogo; persist a state readable by the WebView process.
+    invoke-static {v0, v1}, Lid/keishi/pbinjector/JoshuaWebUnlock;->saveState(Landroid/content/Context;Z)V
+
     invoke-static {v0, v1}, Lid/keishi/pbinjector/JoshuaWebUnlock;->setEnabled(Landroid/content/Context;Z)V
 
     return-void

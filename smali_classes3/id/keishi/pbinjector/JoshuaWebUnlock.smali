@@ -117,36 +117,102 @@
 .end method
 
 .method public static isEnabled(Landroid/content/Context;)Z
-    .locals 2
+    .locals 3
 
     const/4 v0, 0x0
 
-    if-nez p0, :cond_0
+    if-eqz p0, :return_off
+
+    :try_start_read
+    const-string v1, "unlock_skins_state"
+
+    invoke-virtual {p0, v1}, Landroid/content/Context;->openFileInput(Ljava/lang/String;)Ljava/io/FileInputStream;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/io/FileInputStream;->read()I
+
+    move-result v2
+
+    invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
+
+    const/16 v1, 0x31
+
+    if-ne v2, v1, :return_off
+
+    const/4 v0, 0x1
 
     return v0
+    :try_end_read
+    .catch Ljava/io/FileNotFoundException; {:try_start_read .. :try_end_read} :legacy
+    .catch Ljava/lang/Exception; {:try_start_read .. :try_end_read} :read_error
 
-    :cond_0
-    :try_start_0
+    :legacy
+    move-exception v1
+
+    # Migration for installations created before the shared state file existed.
+    :try_start_legacy
     const-string v1, "gl_render_cfg"
 
-    .line 54
     invoke-virtual {p0, v1, v0}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
 
-    move-result-object p0
+    move-result-object v1
 
-    const-string v1, "unlock_skins"
+    const-string v2, "unlock_skins"
 
-    invoke-interface {p0, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
 
-    move-result p0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    move-result v0
+    :try_end_legacy
+    .catch Ljava/lang/Exception; {:try_start_legacy .. :try_end_legacy} :read_error
 
-    return p0
+    goto :return_off
 
-    :catchall_0
+    :read_error
+    move-exception v1
+
+    const/4 v0, 0x0
+
+    :return_off
     return v0
 .end method
+
+.method public static saveState(Landroid/content/Context;Z)V
+    .locals 3
+
+    if-eqz p0, :done
+
+    :try_start_save
+    const-string v0, "unlock_skins_state"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->openFileOutput(Ljava/lang/String;I)Ljava/io/FileOutputStream;
+
+    move-result-object v0
+
+    const/16 v1, 0x30
+
+    if-eqz p1, :write
+
+    const/16 v1, 0x31
+
+    :write
+    invoke-virtual {v0, v1}, Ljava/io/FileOutputStream;->write(I)V
+
+    invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
+    :try_end_save
+    .catch Ljava/lang/Exception; {:try_start_save .. :try_end_save} :save_error
+
+    goto :done
+
+    :save_error
+    move-exception v0
+
+    :done
+    return-void
+.end method
+
 
 .method private static declared-synchronized payload(Landroid/content/Context;)Ljava/lang/String;
     .locals 5

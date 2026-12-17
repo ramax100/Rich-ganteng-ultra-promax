@@ -2273,6 +2273,9 @@
 
     invoke-virtual {v0}, Landroid/webkit/WebView;->onResume()V
 
+    # Apply unlock state saved by the separate game process when returning to the room.
+    invoke-static {v0}, Lid/keishi/pbinjector/JoshuaWebUnlock;->install(Landroid/webkit/WebView;)V
+
     .line 384
     iget-boolean v0, p0, Lapp/pbmobile/nativo/MainActivity;->emJogo:Z
 

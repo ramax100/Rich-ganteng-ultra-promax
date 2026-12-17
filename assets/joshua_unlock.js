@@ -218,7 +218,7 @@
     } else if (changed) {
       try {
         if (typeof toast === "function") {
-          toast(v ? "JOSHUA: All skins unlocked" : "JOSHUA: Unlock skins off", 1800);
+          toast(v ? "Unlock All Weapon: ON" : "Unlock All Weapon: OFF", 1800);
         }
       } catch (_) {}
     }

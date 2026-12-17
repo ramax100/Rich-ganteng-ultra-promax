@@ -6,25 +6,26 @@ Proyek Android berbasis **PB Mobile Native 1.0.39**, didekompilasi dengan apktoo
 
 ## Unduh
 
-Unduh APK v0.3 dari [GitHub Releases](../../releases/latest) atau dari [folder releases](releases/Rich-Ganteng-Ultra-Promax-v0.3.apk).
+Unduh [APK v0.3 dengan perbaikan Unlock OFF](releases/Rich-Ganteng-v0.3-Unlock-Weapon.apk). [GitHub Releases](../../releases/latest) masih memuat APK v0.3 sebelumnya.
 
 - **Versi aplikasi:** v0.3
 - **Versi dasar:** 1.0.39
 - **Minimal Android:** 5.0 (API 21)
 - **Tanda tangan APK:** v1, v2, dan v3
-- **SHA-256 APK v0.3:** `14b7cace5328966f06e1c238e43488662d935c8969048cae850ab4ebf6189de0`
-- **Status pengujian:** APK berhasil dibangun dan tanda tangannya diverifikasi, tetapi belum diuji pada perangkat.
+- **SHA-256 APK Unlock OFF Fix:** `92c8ecafcb36a70c1434b3b179b5a525d1d9541ab318242b4127ed64b7119785`
+- **Status pengujian:** APK dan tanda tangannya diverifikasi; sinkronisasi Unlock OFF belum diuji secara menyeluruh di berbagai perangkat.
 
 ## Fitur menu
 
 - **Aim:** Aim Bullet, Auto Kill, Aim Lock, Lock Target, Target Part, Radius, Aim Circle, dan FOV.
-- **Visual:** Chams, Wallhack, ESP, Tracer, Crosshair, No Flash, No Smoke, Unlock All Skins, dan Hide Record.
+- **Visual:** Chams, Wallhack, ESP, Tracer, Crosshair, No Flash, No Smoke, Unlock All Weapon, dan Hide Record.
 - **Combat:** No Recoil, No Spread, Rapid Fire, Fast Reload, Infinite Ammo, Wallbang, Quick Change, Macro, Ghost Mode, dan No Clip.
 
 Fitur tersedia pada menu; fungsi dan kompatibilitasnya dapat berbeda menurut perangkat dan versi game.
 
 ## Catatan dan masalah yang diketahui
 
+- Nama **Unlock All Weapon** menggantikan Unlock All Skins; perubahan nama tidak mengubah logika fitur.
 - **No Clip:** tombol lompat dilaporkan menyebabkan karakter terus melompat, bukan terbang naik. Masalah ini **belum diperbaiki**.
 - **Floating ball:** dijadwalkan muncul sekitar tiga detik setelah activity game aktif, bukan berdasarkan deteksi pertandingan. Pada loading yang lebih lama, tombol dapat muncul saat layar loading.
 - Perubahan jalur konfigurasi Ghost sudah dibuat, tetapi efektivitasnya belum diverifikasi di perangkat.

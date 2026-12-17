@@ -2247,7 +2247,7 @@
 
     invoke-static/range {v0 .. v5}, Lid/keishi/pbinjector/JoshuaMenuUi;->addToggle(Landroid/app/Activity;Landroid/widget/LinearLayout;Landroid/content/SharedPreferences;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    const-string v3, "Unlock All Skins"
+    const-string v3, "Unlock All Weapon"
 
     const-string v4, "unlock_skins"
 
