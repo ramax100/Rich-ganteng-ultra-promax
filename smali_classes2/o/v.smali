@@ -86,76 +86,52 @@
     invoke-virtual {v3, v14}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 757
-    # Floating ball = style Joshua asli (teks "JOSHUA" + warna cyan).
-    # Hanya ball yang pakai style Joshua; menu & branding tetap Rich Ganteng.
+    # Round portrait, prepared as a transparent PNG with a red border.
     new-instance v15, Landroid/widget/TextView;
 
     invoke-direct {v15, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 758
-    const-string v4, "\u25c9 JOSHUA"
+    const-string v4, "Rich Ganteng Ultra Promax - buka menu"
 
-    invoke-virtual {v15, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v15, v4}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    const/4 v4, -0x1
-
-    .line 759
-    invoke-virtual {v15, v4}, Landroid/widget/TextView;->setTextColor(I)V
-
-    const/high16 v4, 0x41380000    # 11.5f
-
-    .line 760
-    invoke-virtual {v15, v4}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 761
-    sget-object v4, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
-
-    invoke-virtual {v15, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 762
-    const-string v4, "#E60A1730"
-
-    const-string v5, "#FF19B5FF"
-
-    const/16 v6, 0x10
-
-    invoke-static {v4, v5, v6, v14, v2}, Lid/keishi/pbinjector/VirtualHook;->o(Ljava/lang/String;Ljava/lang/String;IILandroid/content/Context;)Landroid/graphics/drawable/GradientDrawable;
+    invoke-virtual {v2}, Landroid/app/Activity;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object v4
 
-    invoke-virtual {v15, v4}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    const-string v5, "rich_ball.png"
 
-    const/16 v4, 0xc
+    invoke-virtual {v4, v5}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
 
-    .line 763
-    invoke-static {v2, v4}, Lid/keishi/pbinjector/VirtualHook;->i(Landroid/content/Context;I)I
+    move-result-object v4
 
-    move-result v5
+    const/4 v5, 0x0
 
-    const/4 v7, 0x6
+    invoke-static {v4, v5}, Landroid/graphics/drawable/Drawable;->createFromStream(Ljava/io/InputStream;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
 
-    invoke-static {v2, v7}, Lid/keishi/pbinjector/VirtualHook;->i(Landroid/content/Context;I)I
+    move-result-object v5
 
-    move-result v8
+    invoke-virtual {v4}, Ljava/io/InputStream;->close()V
 
-    invoke-static {v2, v4}, Lid/keishi/pbinjector/VirtualHook;->i(Landroid/content/Context;I)I
+    invoke-virtual {v15, v5}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    move-result v4
-
-    invoke-static {v2, v7}, Lid/keishi/pbinjector/VirtualHook;->i(Landroid/content/Context;I)I
-
-    move-result v9
-
-    invoke-virtual {v15, v5, v8, v4, v9}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 764
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v5, -0x2
+    const/16 v5, 0x34
+
+    invoke-static {v2, v5}, Lid/keishi/pbinjector/VirtualHook;->i(Landroid/content/Context;I)I
+
+    move-result v5
 
     invoke-direct {v4, v5, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v3, v15, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    const/16 v6, 0x10
+
+    const/4 v7, 0x6
+
+    const/4 v5, -0x2
 
     .line 767
     new-instance v11, Landroid/widget/PopupWindow;
@@ -236,7 +212,7 @@
 
     invoke-direct {v8, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v3, "RICH GANTENG NATIVE"
+    const-string v3, "RICH GANTENG ULTRA PROMAX"
 
     invoke-virtual {v8, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -256,9 +232,9 @@
 
     invoke-virtual {v8, v3}, Landroid/widget/TextView;->setGravity(I)V
 
-    const-string v3, "#F2200A1C"
+    const-string v3, "#F2210D13"
 
-    const-string v4, "#FFF06292"
+    const-string v4, "#FFDF4554"
 
     const/16 v5, 0x10
 

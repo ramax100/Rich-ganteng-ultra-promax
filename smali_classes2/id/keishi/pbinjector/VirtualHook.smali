@@ -1011,7 +1011,7 @@
     invoke-direct {v9, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 938
-    const-string v10, "JOSHUA"
+    const-string v10, "RICH GANTENG ULTRA PROMAX"
 
     invoke-virtual {v9, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -5975,18 +5975,23 @@
     .line 640
     :catchall_0
     :cond_0
-    new-instance v0, Ljava/io/File;
-
+    .line 641
+    :try_start_1
+    # A unique temporary file prevents writers in different processes colliding.
     invoke-virtual/range {p0 .. p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
 
     move-result-object v1
 
-    const-string v2, "gl_shader.cfg"
+    const-string v0, "pbchams-"
 
-    invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+    const-string v2, ".tmp"
 
-    .line 641
-    :try_start_1
+    invoke-static {v0, v2, v1}, Ljava/io/File;->createTempFile(Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v0
+
+    move-object v4, v0
+
     new-instance v1, Ljava/io/FileOutputStream;
 
     invoke-direct {v1, v0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
@@ -6012,6 +6017,19 @@
     .line 643
     :try_start_3
     invoke-virtual {v1}, Ljava/io/FileOutputStream;->close()V
+
+    # Publish the complete config atomically so the native reload never sees a partial file.
+    new-instance v1, Ljava/io/File;
+
+    invoke-virtual/range {p0 .. p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+
+    move-result-object v2
+
+    const-string v3, "pbchams.cfg"
+
+    invoke-direct {v1, v2, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v4, v1}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_3
 

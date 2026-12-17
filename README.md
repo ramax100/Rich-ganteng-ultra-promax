@@ -4,8 +4,8 @@ Smali/apktool project mod **PB Mobile Native** (`app.pbmobile.nativo`), berbasis
 native Joshua (`libgraphics_egl.so`) dengan **gate / license key dibuang** sehingga
 langsung bisa dipakai tanpa aktivasi.
 
-- **Branding menu:** RICH GANTENG NATIVE (tema pink)
-- **Floating ball:** style Joshua (teks "◉ JOSHUA", cyan)
+- **Branding menu:** RICH GANTENG ULTRA PROMAX (tema merah)
+- **Floating ball:** foto karakter berbentuk bulat
 - **Versi base:** 1.0.39
 
 > ⚠️ **Peringatan.** Ini mod untuk game online. Penggunaan cheat dapat melanggar
@@ -14,7 +14,7 @@ langsung bisa dipakai tanpa aktivasi.
 
 ## 📥 Download
 
-APK rilis: [`releases/Rich-Ganteng-Native-Joshua-v1.4.apk`](releases/Rich-Ganteng-Native-Joshua-v1.4.apk)
+APK rilis: [`releases/Rich-Ganteng-Ultra-Promax.apk`](releases/Rich-Ganteng-Ultra-Promax.apk)
 
 Ditandatangani APK Signature Scheme **v1 + v2 + v3** (kompatibel Android modern, minSdk 21).
 
@@ -39,10 +39,11 @@ Ghost Mode, No Clip.
    `MainActivity`; flag sesi (`VirtualHook.m`) dipaksa `true`.
 2. **Engine di-load tanpa key** — `VirtualHook.onAppCreated` memanggil `j()` di proses
    `:jogo` agar `libgraphics_egl.so` ter-load dan fitur aktif tanpa aktivasi.
-3. **Rebrand** — judul menu & label aplikasi jadi "Rich Ganteng Native", tema pink.
+3. **Rebrand** — judul menu & label aplikasi jadi "Rich Ganteng Ultra Promax", tema merah.
 4. **Menu compact** — panel diperkecil (240×280 dp), logo & font header dirapikan.
-5. **Floating ball** — mempertahankan style Joshua (teks cyan), muncul ~8 detik setelah
-   masuk pertandingan (agar tidak muncul saat layar loading).
+5. **Floating ball** — menggunakan foto karakter, dijadwalkan muncul
+   sekitar 3 detik setelah `JogoActivity` aktif. Pada perangkat dengan loading lebih lama,
+   tombol masih bisa muncul saat loading; ini bukan deteksi pasti pertandingan dimulai.
 
 ## Build
 
@@ -66,7 +67,7 @@ apksigner sign --ks your.jks \
 ## Install
 
 1. **Uninstall dulu** versi PB Mobile / mod lain yang terpasang (signature berbeda).
-2. Install `releases/Rich-Ganteng-Native-Joshua-v1.4.apk`.
+2. Install `releases/Rich-Ganteng-Ultra-Promax.apk`.
 3. Buka aplikasi, selesaikan login game di WebView.
 4. **Masuk pertandingan** — floating ball muncul beberapa detik setelah loading selesai.
    Ketuk ball untuk membuka menu.

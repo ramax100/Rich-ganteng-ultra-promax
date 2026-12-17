@@ -101,9 +101,8 @@
 
     invoke-direct {v1, p1, v0, v2}, Lo/v;-><init>(Landroid/view/KeyEvent$Callback;Landroid/view/View;I)V
 
-    # Tunda kemunculan floating ball ~8 detik supaya ball muncul SETELAH loading
-    # pertandingan selesai, bukan saat layar loading.
-    const-wide/16 v2, 0x1f40
+    # Kurangi jeda tombol dari 8 detik menjadi 3 detik setelah activity dilanjutkan.
+    const-wide/16 v2, 0xbb8
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 

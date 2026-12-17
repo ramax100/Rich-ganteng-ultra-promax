@@ -417,7 +417,7 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    const-string v2, "MENGHUBUNGI PANEL JOSHUA"
+    const-string v2, "MENGHUBUNGI PANEL RICH GANTENG ULTRA PROMAX"
 
     const v3, -0x35a5b
 
@@ -688,7 +688,7 @@
 
     const-string p1, "app"
 
-    const-string p2, "JOSHUA"
+    const-string p2, "RICH GANTENG ULTRA PROMAX"
 
     .line 434
     invoke-virtual {v0, p1, p2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
@@ -931,7 +931,7 @@
     .line 258
     invoke-virtual {v14, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const-string v1, "JOSHUA"
+    const-string v1, "RICH GANTENG ULTRA PROMAX"
 
     const/high16 v2, 0x42000000    # 32.0f
 
@@ -984,7 +984,7 @@
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    const-string v1, "cozhua"
+    const-string v1, "RICH GANTENG ULTRA PROMAX"
 
     sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
 
@@ -1607,7 +1607,7 @@
     .line 351
     invoke-virtual {v14, v10, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const-string v1, "JOSHUA GATE v1.4  //  OWNER: cozhua  //  ALL ACCESS LOGGED"
+    const-string v1, "RICH GANTENG ULTRA PROMAX"
 
     const/high16 v2, 0x41100000    # 9.0f
 

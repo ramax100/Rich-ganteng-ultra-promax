@@ -346,11 +346,11 @@
     packed-switch v2, :pswitch_data_0
 
     .line 121
-    const-string v0, "This version of JOSHUA is no longer supported. Download the new version to keep playing."
+    const-string v0, "This version of RICH GANTENG ULTRA PROMAX is no longer supported. Download the new version to keep playing."
 
     const-string v1, "Update"
 
-    const-string v2, "Update JOSHUA"
+    const-string v2, "Update RICH GANTENG ULTRA PROMAX"
 
     filled-new-array {v2, v0, v1}, [Ljava/lang/String;
 
@@ -360,11 +360,11 @@
 
     .line 120
     :pswitch_0
-    const-string v0, "Phi\u00ean b\u1ea3n JOSHUA n\u00e0y kh\u00f4ng c\u00f2n \u0111\u01b0\u1ee3c h\u1ed7 tr\u1ee3. H\u00e3y t\u1ea3i phi\u00ean b\u1ea3n m\u1edbi \u0111\u1ec3 ti\u1ebfp t\u1ee5c ch\u01a1i."
+    const-string v0, "Phi\u00ean b\u1ea3n RICH GANTENG ULTRA PROMAX n\u00e0y kh\u00f4ng c\u00f2n \u0111\u01b0\u1ee3c h\u1ed7 tr\u1ee3. H\u00e3y t\u1ea3i phi\u00ean b\u1ea3n m\u1edbi \u0111\u1ec3 ti\u1ebfp t\u1ee5c ch\u01a1i."
 
     const-string v1, "C\u1eadp nh\u1eadt"
 
-    const-string v2, "C\u1eadp nh\u1eadt JOSHUA"
+    const-string v2, "C\u1eadp nh\u1eadt RICH GANTENG ULTRA PROMAX"
 
     filled-new-array {v2, v0, v1}, [Ljava/lang/String;
 
@@ -374,11 +374,11 @@
 
     .line 119
     :pswitch_1
-    const-string v0, "JOSHUA \u0e40\u0e27\u0e2d\u0e23\u0e4c\u0e0a\u0e31\u0e19\u0e19\u0e35\u0e49\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e41\u0e25\u0e49\u0e27 \u0e14\u0e32\u0e27\u0e19\u0e4c\u0e42\u0e2b\u0e25\u0e14\u0e40\u0e27\u0e2d\u0e23\u0e4c\u0e0a\u0e31\u0e19\u0e43\u0e2b\u0e21\u0e48\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e25\u0e48\u0e19\u0e15\u0e48\u0e2d"
+    const-string v0, "RICH GANTENG ULTRA PROMAX \u0e40\u0e27\u0e2d\u0e23\u0e4c\u0e0a\u0e31\u0e19\u0e19\u0e35\u0e49\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e41\u0e25\u0e49\u0e27 \u0e14\u0e32\u0e27\u0e19\u0e4c\u0e42\u0e2b\u0e25\u0e14\u0e40\u0e27\u0e2d\u0e23\u0e4c\u0e0a\u0e31\u0e19\u0e43\u0e2b\u0e21\u0e48\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e25\u0e48\u0e19\u0e15\u0e48\u0e2d"
 
     const-string v1, "\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15"
 
-    const-string v2, "\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15 JOSHUA"
+    const-string v2, "\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15 RICH GANTENG ULTRA PROMAX"
 
     filled-new-array {v2, v0, v1}, [Ljava/lang/String;
 
@@ -388,11 +388,11 @@
 
     .line 117
     :pswitch_2
-    const-string v0, "Esta vers\u00e3o do JOSHUA n\u00e3o \u00e9 mais compat\u00edvel. Baixe a vers\u00e3o nova para continuar jogando."
+    const-string v0, "Esta vers\u00e3o do RICH GANTENG ULTRA PROMAX n\u00e3o \u00e9 mais compat\u00edvel. Baixe a vers\u00e3o nova para continuar jogando."
 
     const-string v1, "Atualizar"
 
-    const-string v2, "Atualize o JOSHUA"
+    const-string v2, "Atualize o RICH GANTENG ULTRA PROMAX"
 
     filled-new-array {v2, v0, v1}, [Ljava/lang/String;
 
@@ -402,11 +402,11 @@
 
     .line 118
     :pswitch_3
-    const-string v0, "Versi JOSHUA ini tidak lagi didukung. Unduh versi terbaru untuk terus bermain."
+    const-string v0, "Versi RICH GANTENG ULTRA PROMAX ini tidak lagi didukung. Unduh versi terbaru untuk terus bermain."
 
     const-string v1, "Perbarui"
 
-    const-string v2, "Perbarui JOSHUA"
+    const-string v2, "Perbarui RICH GANTENG ULTRA PROMAX"
 
     filled-new-array {v2, v0, v1}, [Ljava/lang/String;
 

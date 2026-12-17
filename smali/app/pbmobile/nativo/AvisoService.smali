@@ -259,7 +259,7 @@
     if-eqz v6, :cond_a
 
     :cond_9
-    const-string v0, "JOSHUA"
+    const-string v0, "RICH GANTENG ULTRA PROMAX"
 
     :cond_a
     invoke-virtual {v3, v0}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;

@@ -4,17 +4,17 @@
 
 
 # static fields
-.field private static final COL_ACCENT:I = -0xf9d6e
+.field private static final COL_ACCENT:I = -0x20baac
 
-.field private static final COL_ACCENT_LIGHT:I = -0x74430
+.field private static final COL_ACCENT_LIGHT:I = -0x174f51
 
 .field private static final COL_BG_BOT:I = -0xebf0ee
 
 .field private static final COL_BG_TOP:I = -0xe1ebe4
 
-.field private static final COL_CARD:I = -0x19f3e7d0
+.field private static final COL_CARD:I = -0x19dceef1
 
-.field private static final COL_CARD_STROKE:I = 0x2e3f8bff
+.field private static final COL_CARD_STROKE:I = 0x2edf4554
 
 .field private static final COL_DANGER:I = -0x947f
 
@@ -22,7 +22,7 @@
 
 .field private static final COL_TEXT:I = -0x2e20
 
-.field private static final COL_TEXT_DIM:I = -0x4f7a68
+.field private static final COL_TEXT_DIM:I = -0x4d8882
 
 .field private static final FLAG_SECURE:I = 0x2000
 
@@ -211,11 +211,11 @@
 
     invoke-virtual {v13, v1, v3, v0, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    const v0, -0x660f9d6e
+    const v0, -0x6620baac
 
     const/16 v1, 0x8
 
-    const v2, 0x262ea8ff
+    const v2, 0x26df4554
 
     const/4 v3, 0x1
 
@@ -293,9 +293,9 @@
     .line 635
     invoke-virtual {v8, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    const v1, -0x19f3e7d0
+    const v1, -0x19dceef1
 
-    const v2, 0x2e3f8bff
+    const v2, 0x2edf4554
 
     const/16 v3, 0x9
 
@@ -377,7 +377,7 @@
 
     const/high16 v2, 0x41300000    # 11.0f
 
-    const v3, -0x74430
+    const v3, -0x174f51
 
     const/4 v4, 0x1
 
@@ -413,7 +413,7 @@
     .line 652
     invoke-virtual {v3, v10}, Landroid/widget/SeekBar;->setProgress(I)V
 
-    const v4, -0xf9d6e
+    const v4, -0x20baac
 
     .line 653
     invoke-static {v4}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
@@ -431,7 +431,7 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/SeekBar;->setProgressBackgroundTintList(Landroid/content/res/ColorStateList;)V
 
-    const v4, -0x74430
+    const v4, -0x174f51
 
     .line 655
     invoke-static {v4}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
@@ -513,9 +513,9 @@
     .line 578
     invoke-virtual {v10, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    const v1, -0x19f3e7d0
+    const v1, -0x19dceef1
 
-    const v2, 0x2e3f8bff
+    const v2, 0x2edf4554
 
     const/16 v3, 0x9
 
@@ -600,7 +600,7 @@
 
     const/high16 v2, 0x41300000    # 11.0f
 
-    const v3, -0x74430
+    const v3, -0x174f51
 
     const/4 v4, 0x1
 
@@ -638,7 +638,7 @@
     .line 595
     invoke-virtual {v2, v13}, Landroid/widget/SeekBar;->setProgress(I)V
 
-    const v0, -0xf9d6e
+    const v0, -0x20baac
 
     .line 596
     invoke-static {v0}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
@@ -656,7 +656,7 @@
 
     invoke-virtual {v2, v0}, Landroid/widget/SeekBar;->setProgressBackgroundTintList(Landroid/content/res/ColorStateList;)V
 
-    const v0, -0x74430
+    const v0, -0x174f51
 
     .line 598
     invoke-static {v0}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
@@ -1159,7 +1159,7 @@
 
     const v1, -0xebf0ee
 
-    const v2, -0x660f9d6e
+    const v2, -0x6620baac
 
     const/4 v3, 0x1
 
@@ -1230,7 +1230,7 @@
 
     invoke-direct {v0, v7}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    const v1, 0x3d3f8bff
+    const v1, 0x3ddf4554
 
     .line 126
     invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
@@ -1353,7 +1353,7 @@
 
     const/high16 v17, 0x41200000    # 10.0f
 
-    const v18, -0x4f7a68
+    const v18, -0x4d8882
 
     const/16 v19, 0x1
 
@@ -1692,7 +1692,7 @@
 
     const/high16 v7, 0x41000000    # 8.0f
 
-    const v8, -0x4f7a68
+    const v8, -0x4d8882
 
     const/4 v9, 0x0
 
@@ -1921,9 +1921,9 @@
     .line 304
     invoke-virtual {v7, v9, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const-string v1, "RICH GANTENG"
+    const-string v1, "RICH GANTENG ULTRA PROMAX"
 
-    const/high16 v2, 0x41600000    # 14.0f
+    const/high16 v2, 0x41200000    # 10.0f
 
     const/4 v3, -0x1
 
@@ -1945,7 +1945,7 @@
 
     const/high16 v1, 0x41200000    # 10.0f
 
-    const v2, -0xf9d6e    # RG pink accent #FFF06292
+    const v2, -0x20baac    # RG pink accent #FFF06292
 
     const/4 v3, 0x0
 
@@ -1955,11 +1955,11 @@
     .line 309
     invoke-virtual {v9, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const-string v1, "MOD MENU  //  RICH GANTENG NATIVE"
+    const-string v1, "NATIVE"
 
     const/high16 v2, 0x41080000    # 8.5f
 
-    const v3, -0x74430
+    const v3, -0x174f51
 
     const/4 v4, 0x0
 
@@ -1991,7 +1991,7 @@
 
     const-string v1, "HIDE"
 
-    const v3, -0x74430
+    const v3, -0x174f51
 
     const/4 v4, 0x1
 
@@ -2032,9 +2032,9 @@
 
     invoke-virtual {v8, v1, v3, v0, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    const v0, 0x262ea8ff
+    const v0, 0x26df4554
 
-    const v1, -0x770f9d6e
+    const v1, -0x7720baac
 
     const/4 v13, 0x7
 
@@ -2067,18 +2067,14 @@
 
     invoke-virtual {v8, v14}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 338
-    invoke-static {v11, v11}, Lid/keishi/pbinjector/JoshuaMenuUi;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v0
-
-    invoke-virtual {v7, v8, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    # HIDE is not added to the header; the existing cross remains the close control.
+    const/16 v9, 0x11
 
     const-string v1, "\u2715"
 
     const/high16 v2, 0x41400000    # 12.0f
 
-    const v3, -0x74430
+    const v3, -0x174f51
 
     const/4 v4, 0x1
 
@@ -2115,9 +2111,9 @@
 
     invoke-virtual {v8, v0, v1, v2, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    const v0, 0x1a2ea8ff
+    const v0, 0x1adf4554
 
-    const v1, 0x553f8bff    # 1.3163E13f
+    const v1, 0x55df4554    # 1.3163E13f
 
     .line 343
     invoke-static {v0, v1, v10, v13, p0}, Lid/keishi/pbinjector/JoshuaMenuUi;->solid(IIIILandroid/content/Context;)Landroid/graphics/drawable/GradientDrawable;
@@ -2763,9 +2759,9 @@
     .line 513
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    const v1, -0x19f3e7d0
+    const v1, -0x19dceef1
 
-    const v2, 0x2e3f8bff
+    const v2, 0x2edf4554
 
     const/4 v3, 0x1
 
@@ -2843,9 +2839,9 @@
 
     const v5, -0x27e4a0
 
-    const v6, -0xf9d6e
+    const v6, -0x20baac
 
-    const v7, -0x33074430    # -7.54094E7f
+    const v7, -0x33174f51    # -7.54094E7f
 
     const/4 v8, 0x1
 
@@ -2870,11 +2866,11 @@
     :cond_1
     aget-object v4, p0, v1
 
-    const v5, 0x333f8bff
+    const v5, 0x33df4554
 
     const/16 v6, 0x9
 
-    const v7, 0x1a12294d
+    const v7, 0x1a4d1220
 
     invoke-static {v7, v5, v2, v6, v10}, Lid/keishi/pbinjector/JoshuaMenuUi;->solid(IIIILandroid/content/Context;)Landroid/graphics/drawable/GradientDrawable;
 
@@ -2885,7 +2881,7 @@
     .line 278
     aget-object v2, p0, v1
 
-    const v4, -0x4f7a68
+    const v4, -0x4d8882
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -2961,7 +2957,7 @@
 
     const v1, -0x8454
 
-    const v2, -0x33074430    # -9.6417784E7f
+    const v2, -0x33174f51    # -9.6417784E7f
 
     const/4 v3, 0x1
 

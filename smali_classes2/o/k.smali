@@ -272,7 +272,7 @@
     invoke-direct {v12, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 995
-    const-string v13, "JOSHUA"
+    const-string v13, "RICH GANTENG ULTRA PROMAX"
 
     invoke-virtual {v12, v13}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

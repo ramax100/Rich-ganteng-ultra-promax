@@ -142,7 +142,7 @@
     :goto_0
     iget-object p1, p0, Lid/keishi/pbinjector/JoshuaMenuUi$3;->val$act:Landroid/app/Activity;
 
-    const-string v0, "JOSHUA disembunyikan. Ketuk pil JOSHUA untuk membuka."
+    const-string v0, "RICH GANTENG ULTRA PROMAX disembunyikan. Ketuk tombol RICH GANTENG ULTRA PROMAX untuk membuka."
 
     const/4 v1, 0x0
 
