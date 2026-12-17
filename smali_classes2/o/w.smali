@@ -80,6 +80,14 @@
 
     .line 750
     :cond_0
+    # RICH GANTENG FIX: load + hook engine graphics_egl DI SINI (saat JogoActivity
+    # resume) — bukan di Application.onCreate. Pada titik ini NativeActivity sudah
+    # memuat libpbnativo.so, sehingga hook GL (chams/ESP/wallhack) menemukan base
+    # game dan "hooks_ok" jadi 1. Ini yang bikin fitur visual benar-benar aktif.
+    const/4 v1, 0x0
+
+    invoke-static {p1, v1, v1, v1}, Lid/keishi/pbinjector/VirtualHook;->j(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Z
+
     invoke-virtual {p1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object v0
@@ -95,8 +103,8 @@
 
     invoke-direct {v1, p1, v0, v2}, Lo/v;-><init>(Landroid/view/KeyEvent$Callback;Landroid/view/View;I)V
 
-    # RICH GANTENG: tunda kemunculan floating ball ~8 detik supaya ball muncul
-    # SETELAH loading pertandingan selesai, bukan saat layar loading.
+    # Tunda kemunculan floating ball ~8 detik supaya ball muncul SETELAH loading
+    # pertandingan selesai, bukan saat layar loading.
     const-wide/16 v2, 0x1f40
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
