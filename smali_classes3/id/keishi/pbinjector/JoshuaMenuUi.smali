@@ -1660,7 +1660,32 @@
     move-result-object v4
 
     :goto_0
-    move-object v6, v4
+    # DEVICE INFO: tampilkan "<MODEL> | Android <versi> | <status>" di footer menu.
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    sget-object v6, Landroid/os/Build;->MODEL:Ljava/lang/String;
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v6, " \u2022 Android "
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    sget-object v6, Landroid/os/Build$VERSION;->RELEASE:Ljava/lang/String;
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v6, " \u2022 "
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
 
     const/high16 v7, 0x41000000    # 8.0f
 
@@ -1678,7 +1703,8 @@
     move-result-object v4
 
     .line 391
-    invoke-virtual {v4, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
+    # Device info boleh wrap (jangan single-line) supaya model + Android + status terbaca penuh.
+    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     .line 392
     sget-object v5, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
