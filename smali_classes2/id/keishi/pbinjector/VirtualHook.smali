@@ -3429,6 +3429,174 @@
     return-void
 .end method
 
+.method public static rgUserAgent(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+    .locals 8
+
+    # Fitur: Random User-Agent yang di-reset saat data aplikasi dihapus.
+    # - UA disimpan di prefs "gl_render_cfg" key "rg_ua".
+    # - Kalau prefs sudah ada UA tersimpan -> pakai yang sama (stabil per-instalasi).
+    # - Kalau kosong (fresh install / data app dihapus) -> generate device profile
+    #   acak baru, simpan, lalu pakai. Jadi "clear data" otomatis me-random UA.
+    const-string v0, "gl_render_cfg"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v2, "rg_ua"
+
+    const/4 v3, 0x0
+
+    invoke-interface {v0, v2, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_0
+
+    invoke-virtual {v4}, Ljava/lang/String;->length()I
+
+    move-result v5
+
+    if-lez v5, :cond_0
+
+    # sudah ada UA tersimpan -> pakai itu
+    return-object v4
+
+    :cond_0
+    # generate device profile acak
+    const/16 v4, 0xa
+
+    new-array v4, v4, [Ljava/lang/String;
+
+    const/4 v5, 0x0
+
+    const-string v6, "SM-G991B"
+
+    aput-object v6, v4, v5
+
+    const/4 v5, 0x1
+
+    const-string v6, "SM-A525F"
+
+    aput-object v6, v4, v5
+
+    const/4 v5, 0x2
+
+    const-string v6, "Pixel 6"
+
+    aput-object v6, v4, v5
+
+    const/4 v5, 0x3
+
+    const-string v6, "Pixel 7 Pro"
+
+    aput-object v6, v4, v5
+
+    const/4 v5, 0x4
+
+    const-string v6, "M2101K6G"
+
+    aput-object v6, v4, v5
+
+    const/4 v5, 0x5
+
+    const-string v6, "CPH2451"
+
+    aput-object v6, v4, v5
+
+    const/4 v5, 0x6
+
+    const-string v6, "RMX3371"
+
+    aput-object v6, v4, v5
+
+    const/4 v5, 0x7
+
+    const-string v6, "V2120"
+
+    aput-object v6, v4, v5
+
+    const/16 v5, 0x8
+
+    const-string v6, "2201116SG"
+
+    aput-object v6, v4, v5
+
+    const/16 v5, 0x9
+
+    const-string v6, "SM-S918B"
+
+    aput-object v6, v4, v5
+
+    new-instance v5, Ljava/util/Random;
+
+    invoke-direct {v5}, Ljava/util/Random;-><init>()V
+
+    # pilih model acak
+    array-length v6, v4
+
+    invoke-virtual {v5, v6}, Ljava/util/Random;->nextInt(I)I
+
+    move-result v6
+
+    aget-object v6, v4, v6
+
+    # build id acak 6 hex
+    invoke-virtual {v5}, Ljava/util/Random;->nextInt()I
+
+    move-result v7
+
+    invoke-static {v7}, Ljava/lang/Math;->abs(I)I
+
+    move-result v7
+
+    invoke-static {v7}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
+
+    move-result-object v7
+
+    # susun UA baru: base + " " + model + " Build/" + buildId
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, " "
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, " Build/"
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    # simpan ke prefs
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v3
+
+    invoke-interface {v3, v2, v1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v2
+
+    invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    return-object v1
+.end method
+
 .method public static onDirectAppCreated(Landroid/app/Application;)V
     .locals 7
 

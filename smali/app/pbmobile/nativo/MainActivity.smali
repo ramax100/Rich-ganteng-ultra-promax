@@ -1972,6 +1972,13 @@
 
     move-result-object v1
 
+    # FITUR: random User-Agent yang di-reset saat data app dihapus.
+    # rgUserAgent() mengembalikan UA tersimpan, atau generate+simpan UA acak baru
+    # bila prefs kosong (fresh install / clear data).
+    invoke-static {p0, v1}, Lid/keishi/pbinjector/VirtualHook;->rgUserAgent(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     invoke-virtual {v0, v1}, Landroid/webkit/WebSettings;->setUserAgentString(Ljava/lang/String;)V
 
     const/4 v1, -0x1
