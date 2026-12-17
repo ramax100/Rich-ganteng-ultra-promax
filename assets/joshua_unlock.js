@@ -61,6 +61,32 @@
       }
     }
 
+    // Fallback: cari item di katalog skin terpisah bila belum terklasifikasi.
+    // Skin sering tidak terdaftar di PB.CAT.parts, sehingga tanpa ini item
+    // skin jatuh ke pencocokan WEAPONS/KIT dan dianggap senjata.
+    if (!cat) {
+      try {
+        if (typeof PB !== "undefined" && PB) {
+          var skinList = PB.SKINS || (PB.CAT && PB.CAT.skins) || null;
+          if (skinList) {
+            var skinEntry = null;
+            if (Array.isArray(skinList)) {
+              skinEntry = skinList.find(function (s) {
+                return String(s.id) === item || String(s.item) === item;
+              });
+            } else if (skinList[item]) {
+              skinEntry = skinList[item];
+            }
+            if (skinEntry) {
+              if (skinEntry.id !== void 0) item = String(skinEntry.id);
+              cat = String(skinEntry.cat || "Skin");
+              if (cat !== "Skin" && cat !== "SkinRed" && cat !== "SkinBlue") cat = "Skin";
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
     if (cat === "Skin" || cat === "SkinRed" || cat === "SkinBlue") {
       if (side === "red") {
         eq.SkinRed = item;
@@ -110,6 +136,16 @@
       }
       if (!slot) slot = 1;
       eq[String(slot)] = item;
+      return { acct: acct };
+    }
+
+    // Item tak dikenal dengan sisi red/blue hampir pasti skin per-tim:
+    // perlakukan sebagai skin alih-alih mengabaikannya, sehingga equip skin
+    // tidak gagal hanya karena tidak ada di katalog weapon/parts.
+    if (side === "red") {
+      eq.SkinRed = item;
+    } else if (side === "blue") {
+      eq.SkinBlue = item;
     }
     return { acct: acct };
   }
@@ -167,7 +203,15 @@
       var orig = proto.toString;
       proto.toString = function () {
         try {
-          if (window.__JOSHUA_UNLOCK__ && this.has && this.has("weapon") && (this.has("mode") || this.has("treino"))) {
+          // Jalankan injeksi kepemilikan untuk konteks spawn apa pun yang
+          // menyertakan loadout, bukan hanya saat ada parameter "weapon".
+          // Sebelumnya skin tidak pernah ditambahkan ke "own" karena syaratnya
+          // mengharuskan adanya "weapon", sehingga hanya weapon yang ter-unlock.
+          var hasLoadout =
+            this.has("weapon") || this.has("chara") ||
+            this.has("skin") || this.has("SkinRed") || this.has("SkinBlue") ||
+            this.has("parts");
+          if (window.__JOSHUA_UNLOCK__ && this.has && hasLoadout && (this.has("mode") || this.has("treino"))) {
             var own = (this.get("own") || "").split(",").filter(function (x) { return !!x; });
             function add(v) {
               if (v === void 0 || v === null) return;
@@ -182,6 +226,14 @@
             add(this.get("weapon"));
             add(this.get("chara"));
             for (var i = 2; i <= 5; i++) add(this.get("w" + i));
+            // Sertakan skin dan aksesori agar ikut dianggap dimiliki.
+            add(this.get("skin"));
+            add(this.get("SkinRed"));
+            add(this.get("SkinBlue"));
+            add(this.get("AccF"));
+            add(this.get("AccS"));
+            add(this.get("AccT"));
+            add(this.get("namecard"));
             var p = this.get("parts");
             if (p) {
               var obj = JSON.parse(p);

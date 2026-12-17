@@ -29,6 +29,7 @@ Fitur tersedia pada menu; fungsi dan kompatibilitasnya dapat berbeda menurut per
 - **Floating ball:** dijadwalkan muncul sekitar tiga detik setelah activity game aktif, bukan berdasarkan deteksi pertandingan. Pada loading yang lebih lama, tombol dapat muncul saat layar loading.
 - Perubahan jalur konfigurasi Ghost sudah dibuat, tetapi efektivitasnya belum diverifikasi di perangkat.
 - Aim Bullet tidak diubah pada pembaruan tampilan terakhir.
+- **Unlock All Skins:** payload `joshua_unlock.js` diperbaiki agar skin dan karakter ikut ter-unlock, bukan hanya senjata. Deteksi kategori skin dibuat lebih defensif (fallback ke katalog skin, dan item per-tim red/blue tidak lagi salah dianggap senjata), serta jalur URL kini menyertakan skin dan aksesori ke daftar kepemilikan. Efektivitasnya belum diverifikasi pada perangkat.
 
 ## Instalasi
 
