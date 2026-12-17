@@ -80,13 +80,19 @@
 
     .line 750
     :cond_0
-    # RICH GANTENG FIX: load + hook engine graphics_egl DI SINI (saat JogoActivity
-    # resume) — bukan di Application.onCreate. Pada titik ini NativeActivity sudah
-    # memuat libpbnativo.so, sehingga hook GL (chams/ESP/wallhack) menemukan base
-    # game dan "hooks_ok" jadi 1. Ini yang bikin fitur visual benar-benar aktif.
-    const/4 v1, 0x0
+    # RICH GANTENG FIX: load+hook engine & apply config BERULANG saat JogoActivity
+    # resume (15x tiap 800ms ~12 detik). GL hook perlu waktu menempel ke
+    # libpbnativo setelah match mulai; retry memastikan config (termasuk toggle
+    # OFF seperti ghost) benar-benar sampai begitu hooks_ok=1.
+    new-instance v0, Lid/keishi/pbinjector/RgApply;
 
-    invoke-static {p1, v1, v1, v1}, Lid/keishi/pbinjector/VirtualHook;->j(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Z
+    const/16 v1, 0xf
+
+    invoke-direct {v0, p1, v1}, Lid/keishi/pbinjector/RgApply;-><init>(Landroid/content/Context;I)V
+
+    sget-object v1, Lid/keishi/pbinjector/VirtualHook;->a:Landroid/os/Handler;
+
+    invoke-virtual {v1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
     invoke-virtual {p1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
