@@ -1,0 +1,15 @@
+# Build artifacts
+/build/
+/dist/
+*-unsigned.apk
+*-aligned.apk
+
+# Keystores / secrets (jangan pernah commit)
+*.jks
+*.keystore
+*.p12
+key.properties
+
+# OS / editor
+.DS_Store
+Thumbs.db

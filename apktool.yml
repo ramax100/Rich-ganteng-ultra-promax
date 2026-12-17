@@ -1,0 +1,25 @@
+version: 2.9.3
+apkFileName: joshua_v1.4.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+  tag: null
+sdkInfo:
+  minSdkVersion: 21
+  targetSdkVersion: 35
+packageInfo:
+  forcedPackageId: 127
+  renameManifestPackage: null
+versionInfo:
+  versionCode: 20261080
+  versionName: 1.0.39
+resourcesAreCompressed: false
+sharedLibrary: false
+sparseResources: false
+doNotCompress:
+- resources.arsc
+- lib/arm64-v8a/libgraphics_egl.so
+- lib/arm64-v8a/libpbnativo.so
+- lib/armeabi-v7a/libpbnativo.so
+- png
