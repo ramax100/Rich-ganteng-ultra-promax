@@ -1,73 +1,53 @@
-# Rich Ganteng Ultra Pro Max
+# Rich Ganteng Ultra Promax
 
-Smali/apktool project mod **PB Mobile Native** (`app.pbmobile.nativo`), berbasis engine
-native Joshua (`libgraphics_egl.so`) dengan **gate / license key dibuang** sehingga
-langsung bisa dipakai tanpa aktivasi.
+Proyek Android berbasis **PB Mobile Native 1.0.39**, didekompilasi dengan apktool dan menggunakan engine native `libgraphics_egl.so`. Menu menggunakan tema merah dengan floating ball bergambar karakter.
 
-- **Branding menu:** RICH GANTENG ULTRA PROMAX (tema merah)
-- **Floating ball:** foto karakter berbentuk bulat
-- **Versi base:** 1.0.39
+> **Perhatian:** penggunaan mod dalam game online dapat melanggar ketentuan layanan dan berisiko menyebabkan akun terkena ban. Proyek ini berbasis karya pihak lain, termasuk engine Joshua / Adamz; kredit kepada pembuat aslinya.
 
-> ⚠️ **Peringatan.** Ini mod untuk game online. Penggunaan cheat dapat melanggar
-> ketentuan layanan game dan berisiko **banned akun**. Gunakan dengan tanggung jawab
-> sendiri. Mod ini berbasis karya pihak lain (Joshua / Adamz Engine); kredit ke pembuat asli.
+## Unduh
 
-## 📥 Download
+Unduh APK dari [GitHub Releases](../../releases/latest) atau langsung dari [folder releases](releases/Rich-Ganteng-Ultra-Promax.apk).
 
-APK rilis: [`releases/Rich-Ganteng-Ultra-Promax.apk`](releases/Rich-Ganteng-Ultra-Promax.apk)
+- **Versi dasar:** 1.0.39
+- **Minimal Android:** 5.0 (API 21)
+- **Tanda tangan APK:** v1, v2, dan v3
+- **SHA-256:** `d483a577337db5d95112fd63b69b1ef03991401e7a142e48d83edef03a6256ef`
+- **Status pengujian:** APK berhasil dibangun dan tanda tangannya diverifikasi, tetapi belum diuji pada perangkat.
 
-Ditandatangani APK Signature Scheme **v1 + v2 + v3** (kompatibel Android modern, minSdk 21).
+## Fitur menu
 
-## Fitur (dari engine native)
+- **Aim:** Aim Bullet, Auto Kill, Aim Lock, Lock Target, Target Part, Radius, Aim Circle, dan FOV.
+- **Visual:** Chams, Wallhack, ESP, Tracer, Crosshair, No Flash, No Smoke, Unlock All Skins, dan Hide Record.
+- **Combat:** No Recoil, No Spread, Rapid Fire, Fast Reload, Infinite Ammo, Wallbang, Quick Change, Macro, Ghost Mode, dan No Clip.
 
-### 🎯 AIM
-Aim Bullet, Auto Kill, Aim Lock, Agresif Lock, Lock Target, Target Part (Head/Body),
-Radius, Aim Circle, POV / FOV.
+Fitur tersedia pada menu; fungsi dan kompatibilitasnya dapat berbeda menurut perangkat dan versi game.
 
-### 👁️ VISUALS
-Chams + Chams Color, Wallhack, ESP Box / Name / Color / Tracer, Crosshair,
-No Flash, No Smoke, Unlock All Skins, Hide Record.
+## Catatan dan masalah yang diketahui
 
-### 🔫 COMBAT
-No Recoil, No Spread, Rapid Fire, Fast Reload, Infinite Ammo, Wallbang, Quick Change,
-Macro QQ / QQ Auto / QQ Delay, Macro Sniper / Auto Sniper / Auto Macro Delay,
-Ghost Mode, No Clip.
+- **No Clip:** tombol lompat dilaporkan menyebabkan karakter terus melompat, bukan terbang naik. Masalah ini **belum diperbaiki**.
+- **Floating ball:** dijadwalkan muncul sekitar tiga detik setelah activity game aktif, bukan berdasarkan deteksi pertandingan. Pada loading yang lebih lama, tombol dapat muncul saat layar loading.
+- Perubahan jalur konfigurasi Ghost sudah dibuat, tetapi efektivitasnya belum diverifikasi di perangkat.
+- Aim Bullet tidak diubah pada pembaruan tampilan terakhir.
 
-## Perubahan dari base Joshua
+## Instalasi
 
-1. **Gate / license key dibuang** — `JoshuaGateActivity` di-bypass, launcher langsung ke
-   `MainActivity`; flag sesi (`VirtualHook.m`) dipaksa `true`.
-2. **Engine di-load tanpa key** — `VirtualHook.onAppCreated` memanggil `j()` di proses
-   `:jogo` agar `libgraphics_egl.so` ter-load dan fitur aktif tanpa aktivasi.
-3. **Rebrand** — judul menu & label aplikasi jadi "Rich Ganteng Ultra Promax", tema merah.
-4. **Menu compact** — panel diperkecil (240×280 dp), logo & font header dirapikan.
-5. **Floating ball** — menggunakan foto karakter, dijadwalkan muncul
-   sekitar 3 detik setelah `JogoActivity` aktif. Pada perangkat dengan loading lebih lama,
-   tombol masih bisa muncul saat loading; ini bukan deteksi pasti pertandingan dimulai.
+1. Unduh APK dari halaman Releases.
+2. Instal APK dan izinkan pemasangan dari sumber tersebut jika Android memintanya.
+3. Buka aplikasi, lakukan login, lalu masuk ke game. Ketuk floating ball untuk membuka menu.
 
-## Build
+Jika Android menolak pembaruan karena tanda tangan berbeda, versi lama mungkin perlu dicopot terlebih dahulu. **Mencopot aplikasi dapat menghapus data lokalnya**; cadangkan data yang diperlukan terlebih dahulu.
 
-Butuh: `apktool`, Android build-tools (`zipalign`, `apksigner`), dan keystore sendiri.
+## Build dari source
+
+Persyaratan: `apktool`, Android build-tools (`zipalign` dan `apksigner`), Java, serta keystore penandatanganan.
 
 ```bash
-# 1) Build
 apktool b -o app-unsigned.apk .
-
-# 2) Align
 zipalign -p -f 4 app-unsigned.apk app-aligned.apk
-
-# 3) Sign (v1+v2+v3) dengan keystore Anda sendiri
 apksigner sign --ks your.jks \
   --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
   --out app-release.apk app-aligned.apk
+apksigner verify --verbose app-release.apk
 ```
 
-> Keystore **tidak** disertakan di repo. Pakai keystore Anda sendiri.
-
-## Install
-
-1. **Uninstall dulu** versi PB Mobile / mod lain yang terpasang (signature berbeda).
-2. Install `releases/Rich-Ganteng-Ultra-Promax.apk`.
-3. Buka aplikasi, selesaikan login game di WebView.
-4. **Masuk pertandingan** — floating ball muncul beberapa detik setelah loading selesai.
-   Ketuk ball untuk membuka menu.
+Keystore tidak disertakan dalam repo. Untuk memasang hasil build sebagai pembaruan aplikasi yang sudah terpasang, gunakan kunci penandatanganan yang sama. Kode menu berupa smali; sebagian logika fitur berada dalam library native yang sudah dikompilasi.
