@@ -1660,12 +1660,15 @@
     move-result-object v4
 
     :goto_0
-    # DEVICE INFO: tampilkan "<MODEL> | Android <versi> | <status>" di footer menu.
+    # DEVICE INFO: tampilkan MODEL RANDOM (spoofed, dari rg_model) yang di-reset
+    # saat data app dihapus — bukan Build.MODEL asli. Format "<model> | Android <versi> | <status>".
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    sget-object v6, Landroid/os/Build;->MODEL:Ljava/lang/String;
+    invoke-static {p0}, Lid/keishi/pbinjector/VirtualHook;->rgDeviceName(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

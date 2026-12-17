@@ -3583,7 +3583,7 @@
 
     move-result-object v1
 
-    # simpan ke prefs
+    # simpan UA + model random + build id ke prefs (sekali edit)
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v3
@@ -3592,9 +3592,69 @@
 
     move-result-object v2
 
+    const-string v3, "rg_model"
+
+    invoke-interface {v2, v3, v6}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v2
+
+    const-string v3, "rg_build"
+
+    invoke-interface {v2, v3, v7}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v2
+
     invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
 
     return-object v1
+.end method
+
+.method public static rgDeviceName(Landroid/content/Context;)Ljava/lang/String;
+    .locals 4
+
+    # Kembalikan model random yang tersimpan (rg_model). Kalau belum ada
+    # (UA belum pernah di-generate), generate dulu via rgUserAgent lalu baca lagi.
+    const-string v0, "gl_render_cfg"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v2, "rg_model"
+
+    const/4 v3, 0x0
+
+    invoke-interface {v0, v2, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result v2
+
+    if-lez v2, :cond_0
+
+    return-object v1
+
+    :cond_0
+    # belum ada -> trigger generate (base UA dummy), lalu baca ulang
+    const-string v2, "Mozilla/5.0"
+
+    invoke-static {p0, v2}, Lid/keishi/pbinjector/VirtualHook;->rgUserAgent(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    const-string v2, "rg_model"
+
+    sget-object v3, Landroid/os/Build;->MODEL:Ljava/lang/String;
+
+    invoke-interface {v0, v2, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
 .end method
 
 .method public static onDirectAppCreated(Landroid/app/Application;)V
