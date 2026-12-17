@@ -80,19 +80,11 @@
 
     .line 750
     :cond_0
-    # RICH GANTENG FIX: load+hook engine & apply config BERULANG saat JogoActivity
-    # resume (15x tiap 800ms ~12 detik). GL hook perlu waktu menempel ke
-    # libpbnativo setelah match mulai; retry memastikan config (termasuk toggle
-    # OFF seperti ghost) benar-benar sampai begitu hooks_ok=1.
-    new-instance v0, Lid/keishi/pbinjector/RgApply;
+    # Load engine sekali saja saat JogoActivity resume (libpbnativo sudah mapped).
+    # Retry agresif dihapus karena memicu re-hook berulang -> perilaku tak stabil.
+    const/4 v1, 0x0
 
-    const/16 v1, 0xf
-
-    invoke-direct {v0, p1, v1}, Lid/keishi/pbinjector/RgApply;-><init>(Landroid/content/Context;I)V
-
-    sget-object v1, Lid/keishi/pbinjector/VirtualHook;->a:Landroid/os/Handler;
-
-    invoke-virtual {v1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+    invoke-static {p1, v1, v1, v1}, Lid/keishi/pbinjector/VirtualHook;->j(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Z
 
     invoke-virtual {p1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 

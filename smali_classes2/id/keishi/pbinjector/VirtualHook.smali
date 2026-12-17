@@ -3410,12 +3410,9 @@
 
     .line 252
     :cond_4
-    # RICH GANTENG: gate removed -> load graphics_egl engine in :jogo process so
-    # nativeApplyConfig works and features actually activate (no key/session needed).
-    const/4 v0, 0x0
-
-    invoke-static {p0, v0, v0, v0}, Lid/keishi/pbinjector/VirtualHook;->j(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Z
-
+    # NOTE: engine graphics_egl TIDAK di-load di sini (terlalu dini - libpbnativo
+    # belum ter-map). Load dipindah ke o/w.onActivityResumed (saat JogoActivity
+    # resume) agar GL hook menemukan base game dengan benar.
     new-instance p1, Lo/w;
 
     .line 0
